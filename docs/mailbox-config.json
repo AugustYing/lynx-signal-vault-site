@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "owner": "AugustYing",
+  "repo": "lynx-signal-vault-site",
+  "branch": "main",
+  "label": "lynx-mailbox",
+  "issueTitlePrefix": "[Lynx mailbox]",
+  "publicKey": {
+    "kty": "RSA",
+    "alg": "RSA-OAEP-256",
+    "ext": true,
+    "key_ops": [
+      "encrypt"
+    ],
+    "n": "ufhJw2-XZrOttidQkRvbwZqrnjXgPZzjYck3Ul7ud8cgRehWlcd2DcPRcULy0FR-mKovPWXluHxq7hfBYcCem16tdtwWATzlA_eNtiHbP-rcYPIX2wiZNeyylNR0Qh5EaQ4C48cTXqm5HBKYvYZT8YIq3ycfFpwpOP1Eq8SnXnQZdRKhZaxgT9G2avAw75j0sKlQJE-cjjJQjihFKcMTqHi5td7NihY6jRWKqqmJZ3ULPQAv_rz6mULoM24xPZIpe8bD2hP2paJ2T3b0YON0L5xhR3bhCztP6jfZMr82t8QPqH0mSj-5ui-Hdj8IkkjECiKAHvWk483nyjtxwI9v3Q",
+    "e": "AQAB"
+  },
+  "createdAt": "2026-12-22T13:15:57.024Z"
+}
