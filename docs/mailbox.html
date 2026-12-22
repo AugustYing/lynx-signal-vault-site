@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>加密留言箱</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./mailbox.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="6" width="16" height="12" rx="2.5"></rect>
+            <path d="m4.5 8 7.5 5 7.5-5"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">TWO-WAY · ENCRYPTED</p>
+          <h1>留言箱</h1>
+        </div>
+      </div>
+      <div id="status" class="status" data-kind="connecting" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">正在读取…</span>
+      </div>
+    </header>
+
+    <nav class="mailbox-nav-row">
+      <a id="backLink" class="nav-link" href="./index.html">← 信号箱</a>
+      <span class="privacy-note">密钥只在手机本机</span>
+    </nav>
+
+    <p class="intro">给每日任务留言买入或卖出，结果会加密回到这里。<strong>手续费忽略</strong>，按成交价 × 数量计算。</p>
+
+    <section class="mailbox-panel" aria-labelledby="composeTitle">
+      <div class="mailbox-panel-head">
+        <div>
+          <p class="eyebrow">NEW MESSAGE</p>
+          <h2 id="composeTitle">写一条交易留言</h2>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="留言方式">
+          <button type="button" role="tab" id="tabForm" aria-selected="true" aria-controls="tradeForm">交易表单</button>
+          <button type="button" role="tab" id="tabText" aria-selected="false" aria-controls="textForm" tabindex="-1">一句话留言</button>
+        </div>
+      </div>
+
+      <form id="tradeForm" class="mailbox-form" novalidate>
+        <div class="field-grid">
+          <label class="field-label">方向
+            <select id="tradeSide" name="side">
+              <option value="buy">买入</option>
+              <option value="sell">卖出</option>
+            </select>
+          </label>
+          <label class="field-label">股票代码或名称
+            <input id="tradeSymbol" name="symbol" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="600519 或 贵州茅台" maxlength="40" required>
+          </label>
+          <label class="field-label">成交数量（股）
+            <input id="tradeQuantity" name="quantity" type="number" inputmode="numeric" min="1" max="1000000000" step="1" placeholder="100" required>
+          </label>
+          <label class="field-label">成交价（元）
+            <input id="tradePrice" name="price" type="number" inputmode="decimal" min="0.0001" max="100000000" step="any" placeholder="1500.00" required>
+          </label>
+          <label class="field-label field-wide">交易日期
+            <input id="tradeDate" name="tradeDate" type="date" required>
+          </label>
+        </div>
+        <label class="field-label">备注（可留空）
+          <input id="tradeNote" name="note" type="text" maxlength="200" placeholder="不会影响计算">
+        </label>
+        <p class="form-hint">一条留言处理一只股票的一笔交易。名称会按本地股票表核对，识别不清时不会入账。</p>
+        <button type="submit" class="primary-button">加密并生成 GitHub 留言</button>
+      </form>
+
+      <form id="textForm" class="mailbox-form" novalidate hidden>
+        <label class="field-label">一句话说清这笔交易
+          <textarea id="messageText" name="text" rows="3" maxlength="1000" placeholder="今天买了贵州茅台100股，成交价1500元" required></textarea>
+        </label>
+        <p class="form-hint">支持今天 / 昨天 / 前天或 YYYY-MM-DD；手续费相关文字会被忽略。请写清方向、股票、数量、成交价，信息不全时会回复待补充。</p>
+        <button type="submit" class="primary-button">加密并生成 GitHub 留言</button>
+      </form>
+
+      <div id="draftResult" class="draft-result" hidden>
+        <p class="draft-title">已在本机加密</p>
+        <p class="draft-text">还差 GitHub 的最后一步：点下面的按钮，用你的 GitHub 登录打开预填好的 issue，然后点 <strong>Create / Submit new issue</strong> 提交。页面不会保存 GitHub token。</p>
+        <a id="githubSubmitLink" class="primary-link" target="_blank" rel="noopener noreferrer">打开 GitHub 并提交这条加密留言 ↗</a>
+        <p class="draft-small">提交后返回此页并点“刷新回执”。每日 20:00 入账后，加密回执会显示在下方；回执使用专用密文文件，不需要手机读取 GitHub API。</p>
+      </div>
+
+      <p id="formNotice" class="form-notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mailbox-panel" aria-labelledby="sentTitle">
+      <div class="mailbox-panel-head">
+        <div>
+          <p class="eyebrow">SENT FROM THIS PHONE</p>
+          <h2 id="sentTitle">我的留言</h2>
+        </div>
+        <button type="button" id="refreshMailbox" class="refresh-button">刷新回执</button>
+      </div>
+      <p class="form-hint">只保存在这部手机浏览器里。若清除了浏览器数据，仍可按下面的回执核对是否入账；回执同步最多会有约一两分钟延迟。</p>
+      <div id="sentList" class="mailbox-list"></div>
+      <p id="sentEmpty" class="empty-inline">还没有从这部手机发出留言。</p>
+    </section>
+
+    <section class="mailbox-panel" aria-labelledby="repliesTitle">
+      <div class="mailbox-panel-head">
+        <div>
+          <p class="eyebrow">DAILY WORKER RECEIPTS</p>
+          <h2 id="repliesTitle">任务回执</h2>
+        </div>
+      </div>
+      <div id="replyList" class="mailbox-list" aria-live="polite"></div>
+      <p id="replyEmpty" class="empty-inline">还没有回执。每日任务处理后，结果会加密出现在这里。</p>
+    </section>
+
+    <div id="fatal" class="fatal" role="alert" hidden>
+      <div class="fatal-icon" aria-hidden="true">!</div>
+      <div>
+        <p class="fatal-title">这个链接打不开留言箱</p>
+        <p id="fatalText" class="fatal-text"></p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span class="foot-lock">RSA-OAEP + AES-256-GCM · 双向加密</span>
+      <span>手机持有入站加密公钥与回执派生密钥；入账私钥和 GitHub 写入 token 不在这里</span>
+    </footer>
+  </main>
+</body>
+</html>
