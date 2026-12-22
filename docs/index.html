@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>加密信号箱</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path>
+            <circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">PRIVATE · ENCRYPTED</p>
+          <h1>信号箱</h1>
+        </div>
+      </div>
+      <div id="status" class="status" data-kind="connecting" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">正在同步…</span>
+      </div>
+    </header>
+
+    <nav class="mailbox-nav-row" aria-label="加密留言">
+      <a id="mailboxLink" class="nav-link" href="./mailbox.html">给每日任务留言 / 查看回执 →</a>
+    </nav>
+
+    <p class="intro">只有 entry / exit 信号会加密送到这里。页面只读，会自动检查更新。</p>
+
+    <section id="feed" class="feed" aria-label="加密信号" aria-live="polite"></section>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7.5 12 13l8-5.5"></path>
+          <rect x="3.5" y="5" width="17" height="14" rx="3"></rect>
+        </svg>
+      </div>
+      <p class="empty-title">还没有信号</p>
+      <p class="empty-text">有新的 entry / exit 信号时，这里会自动出现。</p>
+    </div>
+
+    <div id="fatal" class="fatal" role="alert" hidden>
+      <div class="fatal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5 21 19H3L12 3.5Z"></path>
+          <path d="M12 9.5v4.5"></path>
+          <circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+      <div>
+        <p class="fatal-title">这个链接打不开信号箱</p>
+        <p id="fatalText" class="fatal-text"></p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span class="foot-lock">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path>
+        </svg>
+        AES-256-GCM 端到端加密
+      </span>
+      <span>密钥只在浏览器本机解密，不随请求发送</span>
+    </footer>
+  </main>
+</body>
+</html>
