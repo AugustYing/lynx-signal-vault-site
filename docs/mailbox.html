@@ -77,15 +77,15 @@
         <label class="field-label">备注（可留空）
           <input id="tradeNote" name="note" type="text" maxlength="200" placeholder="不会影响计算">
         </label>
-        <p class="form-hint">一条留言处理一只股票的一笔交易。名称会按本地股票表核对，识别不清时不会入账。</p>
+        <p class="form-hint">表单处理一笔交易；如需一次入账多笔，请用“一句话留言”。名称会按本地股票表核对，识别不清时不会入账。</p>
         <button type="submit" class="primary-button">加密并生成 GitHub 留言</button>
       </form>
 
       <form id="textForm" class="mailbox-form" novalidate hidden>
-        <label class="field-label">一句话说清这笔交易
-          <textarea id="messageText" name="text" rows="3" maxlength="1000" placeholder="今天买了贵州茅台100股，成交价1500元" required></textarea>
+        <label class="field-label">一句话说清交易（可写多笔，用逗号、分号或换行分隔）
+          <textarea id="messageText" name="text" rows="3" maxlength="5000" placeholder="今天买了贵州茅台100股，成交价1500元；联明股份10.18卖出600股" required></textarea>
         </label>
-        <p class="form-hint">支持今天 / 昨天 / 前天或 YYYY-MM-DD；手续费相关文字会被忽略。请写清方向、股票、数量、成交价，信息不全时会回复待补充。</p>
+        <p class="form-hint">支持今天 / 昨天 / 前天或 YYYY-MM-DD；手续费相关文字会被忽略。每笔请写清方向、股票、数量、成交价（如“联明股份10.18卖出600股”）。多笔交易整批校验，任一笔信息不全则整条不入账并回复待补充。</p>
         <button type="submit" class="primary-button">加密并生成 GitHub 留言</button>
       </form>
 
@@ -93,7 +93,7 @@
         <p class="draft-title">已在本机加密</p>
         <p class="draft-text">还差 GitHub 的最后一步：点下面的按钮，用你的 GitHub 登录打开预填好的 issue，然后点 <strong>Create / Submit new issue</strong> 提交。页面不会保存 GitHub token。</p>
         <a id="githubSubmitLink" class="primary-link" target="_blank" rel="noopener noreferrer">打开 GitHub 并提交这条加密留言 ↗</a>
-        <p class="draft-small">提交后返回此页并点“刷新回执”。每日 20:00 入账后，加密回执会显示在下方；回执使用专用密文文件，不需要手机读取 GitHub API。</p>
+        <p class="draft-small">提交后返回此页并点“刷新回执”。每日 18:00 自动任务入账后，加密回执会显示在下方；回执使用专用密文文件，不需要手机读取 GitHub API。</p>
       </div>
 
       <p id="formNotice" class="form-notice" role="status" aria-live="polite"></p>
