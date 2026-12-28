@@ -286,7 +286,7 @@ async function onTextSubmit(event) {
   setNotice('', '');
   const text = $('messageText').value.trim();
   if (!text) { setNotice('error', '请先写一句交易留言。'); return; }
-  if (text.length > 1000) { setNotice('error', '留言太长了，请只写一笔交易。'); return; }
+  if (text.length > 5000) { setNotice('error', '留言太长了（最多 5000 字），请精简后再发。'); return; }
   const id = randomBase64url(16);
   const payload = { v: 1, id, createdAt: new Date().toISOString(), kind: 'text', text };
   busy = true;
